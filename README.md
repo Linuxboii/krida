@@ -1,10 +1,10 @@
-# Ludus Krida
+# Krida
 
 A typing game where the words are meteors and your keyboard is the only thing between them and the city.
 
 ## The name
 
-*Ludus* is Latin for game, play, and also school. *Krīḍā* (क्रीडा) is Sanskrit for play or sport. A game that is secretly practice.
+*Krīḍā* (क्रीडा) is Sanskrit for play or sport. A game that is secretly practice.
 
 ## Features
 

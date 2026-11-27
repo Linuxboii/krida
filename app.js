@@ -1,4 +1,4 @@
-// Ludus Krida: meteor typing defence plus a classic timed passage.
+// Krida: meteor typing defence plus a classic timed passage.
 
 const $ = (s) => document.querySelector(s);
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -24,8 +24,8 @@ const store = {
   },
 };
 
-const KEY_METEOR = "ludus-krida:scores:meteor";
-const KEY_CLASSIC = "ludus-krida:scores:classic";
+const KEY_METEOR = "krida:scores:meteor";
+const KEY_CLASSIC = "krida:scores:classic";
 const MAX_SCORES = 10;
 
 function today() {
