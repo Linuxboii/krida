@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ludus Krida</title>
+  <meta name="description" content="Type the words before the meteors land. Or race a timed passage.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="cabinet">
+    <header class="marquee">
+      <h1>Ludus Krida</h1>
+      <div class="tabs" role="tablist" aria-label="Game mode">
+        <button type="button" role="tab" id="tab-meteor" aria-controls="meteor-view" aria-selected="true">Meteor storm</button>
+        <button type="button" role="tab" id="tab-classic" aria-controls="classic-view" aria-selected="false">Timed passage</button>
+      </div>
+    </header>
+
+    <!-- Meteor mode -->
+    <section id="meteor-view" role="tabpanel" aria-labelledby="tab-meteor" class="view">
+      <div class="hud" aria-live="off">
+        <div><span class="hud-label">Score</span><span id="hud-score">0</span></div>
+        <div><span class="hud-label">Combo</span><span id="hud-combo">x1</span></div>
+        <div><span class="hud-label">WPM</span><span id="hud-wpm">0</span></div>
+        <div><span class="hud-label">Accuracy</span><span id="hud-acc">100%</span></div>
+        <div><span class="hud-label">Wave</span><span id="hud-wave">1</span></div>
+        <div><span class="hud-label">Shields</span><span id="hud-lives" aria-label="5 shields">▮▮▮▮▮</span></div>
+      </div>
+
+      <div class="stage">
+        <canvas id="game" width="960" height="540" aria-label="Meteor field"></canvas>
+
+        <div id="meteor-menu" class="overlay">
+          <h2>Meteor storm</h2>
+          <p>Words are falling on the city. Type one to lock on, finish it to fire. Every clean hit grows your combo. Five shields, then lights out.</p>
+          <div class="row">
+            <button type="button" class="big" id="start-meteor">Start the storm</button>
+          </div>
+          <p class="small">Esc drops your current target, or pauses when nothing is locked.</p>
+          <h3>Hall of fame</h3>
+          <ol id="scores-meteor" class="scores"></ol>
+        </div>
+
+        <div id="meteor-over" class="overlay" hidden>
+          <h2 id="over-title">The city fell</h2>
+          <dl class="stats" id="over-stats"></dl>
+          <form id="initials-form" class="initials" hidden>
+            <label for="initials">New high score. Your initials:</label>
+            <input id="initials" maxlength="3" autocomplete="off" spellcheck="false" pattern="[A-Za-z0-9]{1,3}" required>
+            <button type="submit">Sign it</button>
+          </form>
+          <div class="row">
+            <button type="button" class="big" id="again-meteor">Play again</button>
+            <button type="button" id="menu-meteor">Back to menu</button>
+          </div>
+        </div>
+
+        <div id="meteor-paused" class="overlay" hidden>
+          <h2>Paused</h2>
+          <div class="row"><button type="button" class="big" id="resume">Resume</button></div>
+        </div>
+      </div>
+
+      <label class="typebar">
+        <span class="sr-only">Type the falling words here</span>
+        <span class="prompt" aria-hidden="true">&gt;</span>
+        <input id="meteor-input" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="type to fire" disabled>
+      </label>
+    </section>
+
+    <!-- Classic mode -->
+    <section id="classic-view" role="tabpanel" aria-labelledby="tab-classic" class="view" hidden>
+      <div class="classic-controls">
+        <div class="durations" role="radiogroup" aria-label="Duration">
+          <label><input type="radio" name="dur" value="30"><span>30 s</span></label>
+          <label><input type="radio" name="dur" value="60" checked><span>60 s</span></label>
+          <label><input type="radio" name="dur" value="120"><span>120 s</span></label>
+        </div>
+        <button type="button" id="new-passage">New passage</button>
+        <div class="live"><span id="c-time">60</span> s left, <span id="c-wpm">0</span> wpm, <span id="c-acc">100</span>% accurate</div>
+      </div>
+      <p id="passage-plain" class="sr-only"></p>
+      <div id="passage" class="passage" aria-hidden="true"></div>
+      <label class="typebar">
+        <span class="sr-only">Type the passage here. The timer starts with your first key.</span>
+        <span class="prompt" aria-hidden="true">&gt;</span>
+        <input id="classic-input" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="start typing, the clock starts with you">
+      </label>
+      <div id="classic-result" class="result" hidden aria-live="polite"></div>
+      <h3>Best runs</h3>
+      <ol id="scores-classic" class="scores"></ol>
+    </section>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
